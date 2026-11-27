@@ -1,230 +1,563 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chalés Por do Sol | Ouro Preto</title>
-  <meta name="description" content="Chalés aconchegantes na Chapada, Ouro Preto, com hidromassagem, vista para as montanhas e natureza. Reservas pelo WhatsApp ou Airbnb." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chalés Pôr do Sol | Chapada, pertinho de Lavras Novas – Ouro Preto</title>
+<meta name="description" content="Chalés com hidromassagem e chalés para família na Chapada, a poucos minutos de Lavras Novas, em Ouro Preto (MG). Natureza, silêncio e privacidade. Reserve direto pelo WhatsApp.">
+<meta property="og:title" content="Chalés Pôr do Sol – Chapada, Ouro Preto">
+<meta property="og:description" content="Natureza, silêncio e privacidade a poucos minutos de Lavras Novas. Reserve direto pelo WhatsApp.">
+<meta property="og:image" content="https://christiandlm1.github.io/chales-por-do-sol/assets/por-do-sol-2-3.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#1E2232;      /* céu depois do pôr do sol */
+  --noite-2:#2B3044;
+  --ouro:#E2A643;       /* luz do fim de tarde */
+  --ouro-escuro:#B97F22;
+  --rosado:#F1C9AE;     /* horizonte */
+  --pedra:#7E8A7C;      /* pedra-sabão / mato */
+  --papel:#F6F3EF;
+  --tinta:#23252E;
+  --tinta-suave:#5B5E68;
+  --linha:#E3DED7;
+  --zap:#1FA855;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Figtree", system-ui, sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--tinta);background:var(--papel);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);text-decoration:none;padding:16px 26px;border-radius:999px;transition:background .2s, transform .2s, color .2s;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-zap{background:var(--zap);color:#fff}
+.btn-zap:hover{background:#178a45}
+.btn-ouro{background:var(--ouro);color:var(--noite)}
+.btn-ouro:hover{background:#ecb65c}
+.btn-linha{border:1.5px solid currentColor;background:transparent}
+.btn-linha:hover{background:rgba(255,255,255,.1)}
+
+/* Cabeçalho */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.marca{font-family:var(--serif);font-size:28px;text-decoration:none;color:#fff;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.marca svg{width:30px;height:30px}
+.menu{display:flex;gap:30px;align-items:center}
+.menu a{text-decoration:none;color:#fff;font-weight:500;font-size:15px;opacity:.9}
+.menu a:hover{opacity:1}
+.menu .btn{padding:11px 20px;font-size:15px}
+.topo.solido{background:rgba(30,34,50,.96);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.menu-toggle{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:8px}
+.menu-toggle svg{width:28px;height:28px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--noite)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:amanhecer 2.4s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg, rgba(30,34,50,.55) 0%, rgba(30,34,50,0) 28%),
+  linear-gradient(0deg, rgba(30,34,50,.95) 0%, rgba(30,34,50,.55) 38%, rgba(30,34,50,0) 70%)}
+@keyframes amanhecer{from{transform:scale(1.08);filter:brightness(.6) saturate(.8)}to{transform:scale(1);filter:none}}
+.hero-conteudo{position:relative;z-index:2;padding-bottom:88px;padding-top:140px;width:100%}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px, 9vw, 124px);line-height:.95;letter-spacing:-1px;max-width:11ch}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:540px;margin:26px 0 34px;color:rgba(255,255,255,.9)}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:14px}
+.hero-nota{margin-top:38px;display:flex;align-items:center;gap:12px;font-size:15px;color:rgba(255,255,255,.85)}
+.estrelas{color:var(--ouro);letter-spacing:2px;font-size:16px}
+.horizonte{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:3;background:linear-gradient(90deg,var(--noite),var(--rosado) 30%,var(--ouro) 50%,var(--rosado) 70%,var(--noite))}
+
+/* Seções */
+section{padding:110px 0}
+.titulo{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-.5px}
+.sub{color:var(--tinta-suave);font-size:18px;max-width:600px;margin-top:18px}
+
+/* Intro */
+.intro .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.intro .texto p{font-size:19px;color:var(--tinta-suave);margin-top:22px;max-width:560px}
+.pilares{display:grid;gap:0;border-top:1px solid var(--linha)}
+.pilar{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--linha)}
+.pilar svg{width:32px;height:32px;color:var(--ouro-escuro);margin-top:4px}
+.pilar h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2}
+.pilar p{color:var(--tinta-suave);font-size:16px;margin-top:4px}
+
+/* Acomodações */
+.acomodacoes{background:#fff}
+.acomodacoes .cabeca{margin-bottom:70px}
+.acomo{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;margin-bottom:110px}
+.acomo:last-child{margin-bottom:0}
+.acomo:nth-child(even) .fotos{order:2}
+.fotos{position:relative}
+.fotos .principal{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:6px}
+.fotos .detalhe{position:absolute;width:42%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:6px solid #fff;bottom:-40px;right:-28px;box-shadow:0 20px 40px -18px rgba(30,34,50,.45)}
+.acomo:nth-child(even) .fotos .detalhe{right:auto;left:-28px}
+.qtd{font-size:15px;color:var(--ouro-escuro);font-weight:600}
+.acomo h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1.05;margin:8px 0 16px}
+.acomo .desc{color:var(--tinta-suave)}
+.ficha{list-style:none;margin:26px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.ficha li{display:flex;gap:10px;font-size:15.5px;align-items:flex-start}
+.ficha svg{width:18px;height:18px;color:var(--pedra);flex:none;margin-top:4px}
+.acomo .acoes{display:flex;gap:12px;flex-wrap:wrap}
+.acomo .btn-airbnb{color:var(--tinta);border:1.5px solid var(--linha)}
+.acomo .btn-airbnb:hover{border-color:var(--tinta)}
+
+/* Comodidades */
+.comodidades .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}
+.grade-com{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:6px;overflow:hidden}
+.com{background:var(--papel);padding:26px 22px}
+.com svg{width:30px;height:30px;color:var(--ouro-escuro);margin-bottom:14px}
+.com h4{font-weight:600;font-size:16px}
+.com p{font-size:14.5px;color:var(--tinta-suave);margin-top:3px;line-height:1.5}
+.aviso{margin-top:26px;font-size:15px;color:var(--tinta-suave);max-width:440px;padding-left:16px;border-left:3px solid var(--ouro)}
+
+/* Reserva direta */
+.direto{background:var(--noite);color:#fff;position:relative;overflow:hidden}
+.direto::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-220px;top:50%;transform:translateY(-50%);background:radial-gradient(circle, rgba(226,166,67,.55) 0%, rgba(241,201,174,.18) 38%, rgba(30,34,50,0) 68%)}
+.direto .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.direto .titulo{color:#fff}
+.direto p{color:rgba(255,255,255,.82);font-size:19px;margin-top:20px;max-width:540px}
+.vantagens{list-style:none;display:grid;gap:16px}
+.vantagens li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:18px 20px;backdrop-filter:blur(2px)}
+.vantagens svg{width:22px;height:22px;color:var(--ouro);flex:none;margin-top:2px}
+.vantagens strong{display:block;font-weight:600}
+.vantagens span{font-size:15px;color:rgba(255,255,255,.72)}
+.direto .btn{margin-top:34px}
+
+/* Experiência */
+.dia{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+.momento{position:relative}
+.momento img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.momento .hora{font-family:var(--serif);font-size:30px;margin:20px 0 6px;display:flex;align-items:center;gap:12px}
+.momento .hora::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.momento p{color:var(--tinta-suave);font-size:16px}
+
+/* Galeria */
+.galeria{background:#fff}
+.grade-gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:50px}
+.grade-gal button{border:0;padding:0;cursor:zoom-in;overflow:hidden;border-radius:6px;background:var(--linha)}
+.grade-gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.grade-gal button:hover img{transform:scale(1.04)}
+.grade-gal .g1{grid-column:span 2;grid-row:span 2}
+.grade-gal .g4{grid-row:span 2}
+.lightbox{position:fixed;inset:0;background:rgba(20,22,32,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.aberto{display:flex}
+.lightbox img{max-height:88vh;max-width:92vw;border-radius:4px}
+.lightbox button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;padding:12px}
+.lightbox svg{width:34px;height:34px}
+.lb-fechar{top:16px;right:16px}
+.lb-ant{left:10px;top:50%;transform:translateY(-50%)}
+.lb-prox{right:10px;top:50%;transform:translateY(-50%)}
+
+/* Localização + dúvidas */
+.local .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.mapa-card{background:var(--noite);color:#fff;border-radius:6px;padding:40px;position:relative;overflow:hidden}
+.mapa-card svg.rota{width:100%;height:auto;margin:6px 0 24px}
+.ponto{display:grid;grid-template-columns:20px 1fr;gap:14px;margin-bottom:18px}
+.ponto i{width:12px;height:12px;border-radius:50%;margin-top:8px;background:var(--ouro)}
+.ponto.b i{background:var(--rosado)}
+.ponto strong{display:block}
+.ponto span{font-size:15px;color:rgba(255,255,255,.72)}
+.mapa-card small{display:block;font-size:14px;color:rgba(255,255,255,.6);margin-top:8px}
+.duvidas details{border-bottom:1px solid var(--linha);padding:20px 0}
+.duvidas details:first-of-type{border-top:1px solid var(--linha);margin-top:34px}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:17px}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"+";font-family:var(--serif);font-size:28px;line-height:.8;color:var(--ouro-escuro);transition:transform .2s}
+.duvidas details[open] summary::after{transform:rotate(45deg)}
+.duvidas details p{color:var(--tinta-suave);margin-top:10px;font-size:16px}
+
+/* Chamada final + rodapé */
+.final{background:linear-gradient(180deg,var(--papel) 0%,var(--rosado) 55%,var(--ouro) 100%);text-align:center;padding:120px 0 130px}
+.final .titulo{max-width:14ch;margin:0 auto}
+.final p{font-size:19px;color:var(--tinta);max-width:520px;margin:18px auto 34px;opacity:.85}
+.final .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final .btn-noite{background:var(--noite);color:#fff}
+.final .btn-noite:hover{background:var(--noite-2)}
+footer{background:var(--noite);color:rgba(255,255,255,.75);padding:56px 0 40px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer .marca{font-size:26px}
+footer nav{display:flex;gap:26px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .base{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:22px;margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.5)}
+
+/* WhatsApp flutuante */
+.zap-flutuante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(0,0,0,.4);transition:transform .2s}
+.zap-flutuante:hover{transform:scale(1.07)}
+.zap-flutuante svg{width:32px;height:32px;color:#fff}
+
+/* Responsivo */
+@media (max-width:960px){
+  .menu{display:none}
+  .menu-toggle{display:block}
+  .menu.aberto{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--noite);padding:8px 24px 24px}
+  .menu.aberto a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);width:100%}
+  .menu.aberto .btn{margin-top:16px;justify-content:center;border:0}
+  .intro .wrap,.comodidades .wrap,.direto .wrap,.local .wrap{grid-template-columns:1fr;gap:44px}
+  .acomo{grid-template-columns:1fr;gap:60px;margin-bottom:90px}
+  .acomo:nth-child(even) .fotos{order:0}
+  .fotos .detalhe{right:-6px;width:38%}
+  .acomo:nth-child(even) .fotos .detalhe{left:auto;right:-6px}
+  .grade-com{grid-template-columns:repeat(2,1fr)}
+  .dia{grid-template-columns:1fr;gap:46px}
+  .momento img{aspect-ratio:4/3}
+  .grade-gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  section{padding:84px 0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .ficha{grid-template-columns:1fr}
+  .grade-com{grid-template-columns:1fr}
+  .hero-acoes .btn{width:100%;justify-content:center}
+  .mapa-card{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-  <div class="top-strip" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <a href="#inicio" class="brand" aria-label="Chalés Por do Sol - início">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 24 L20 8 L36 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M9 22 V34 H31 V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="20" cy="15" r="3" fill="currentColor"/>
-        </svg>
-      </span>
-      <span class="brand-text"><strong>Chalés</strong><em>Por do Sol</em></span>
-    </a>
-    <nav class="site-nav" aria-label="Navegação principal">
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-.99.24-3.33-.69-2.81-1.11-4.6-3.98-4.74-4.17-.13-.18-1.13-1.5-1.13-2.87 0-1.36.71-2.03.97-2.31.25-.28.55-.35.73-.35l.53.01c.17.01.4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.19-.14.3-.28.46l-.42.49c-.14.14-.28.29-.12.57.16.28.73 1.2 1.56 1.94 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.89.28.14.46.21.53.33.07.12.07.68-.18 1.37Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 22h24M8 22a8 8 0 0 1 16 0"/><path d="M16 6v3M6.5 10.5l2 2M25.5 10.5l-2 2M2 17h3M27 17h3"/><path d="M9 26h14"/></g></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Chalés Pôr do Sol, início"><svg><use href="#i-sol"/></svg>Chalés Pôr do Sol</a>
+    <nav class="menu" id="menu">
       <a href="#acomodacoes">Acomodações</a>
-      <a href="#experiencia">A experiência</a>
-      <a href="#galeria">Galeria</a>
+      <a href="#comodidades">Comodidades</a>
+      <a href="#experiencia">A estadia</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#localizacao">Como chegar</a>
+      <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Vi%20o%20site%20e%20gostaria%20de%20consultar%20datas%20nos%20Chal%C3%A9s%20P%C3%B4r%20do%20Sol." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Reservar</a>
     </nav>
-    <a class="header-cta" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20os%20Chal%C3%A9s%20Por%20do%20Sol." target="_blank" rel="noopener">
-      Falar no WhatsApp
-    </a>
-  </header>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <img class="hero-bg" src="assets/por-do-sol-2-3.jpg" alt="Pôr do sol visto da janela do Chalé Por do Sol" fetchpriority="high" />
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="hero-eyebrow">Chapada · Ouro Preto · Minas Gerais</p>
-        <h1>Onde o sol se encontra<br /><em>com o sossego.</em></h1>
-        <p class="hero-lead">Você fecha a porta, deixa o carro na garagem e o barulho fica lá fora. Hidromassagem quente, montanha pela janela e o pôr do sol mais bonito da Chapada. A três minutos a pé do centrinho. É o descanso que você veio buscar.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20saber%20as%20condi%C3%A7%C3%B5es%20especiais%20de%20reserva." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.5 2 2.1 6.4 2.1 11.94c0 1.75.46 3.46 1.32 4.96L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.54 0 10.04-4.5 10.04-10.04C21.09 6.5 16.59 2 12.04 2Zm0 18.16a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.81.83-3.03-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.85 5.8 2.4a8.14 8.14 0 0 1 2.4 5.8c0 4.53-3.68 8.21-8.2 8.21Zm4.5-6.14c-.24-.12-1.46-.72-1.69-.8-.23-.08-.4-.12-.57.12-.17.24-.65.8-.8.97-.15.17-.3.19-.54.06-.24-.12-1.01-.37-1.93-1.19a7.3 7.3 0 0 1-1.34-1.66c-.14-.24-.01-.37.11-.49.11-.11.24-.3.36-.45.12-.15.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48c-.16 0-.43.06-.65.3-.23.24-.87.85-.87 2.08s.89 2.41 1.02 2.58c.13.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
-            Quero as condições especiais
-          </a>
-          <a class="btn btn-ghost" href="#acomodacoes">Conhecer as acomodações</a>
-        </div>
-        <div class="hero-rating">
-          <span class="stars" aria-label="5 estrelas">★★★★★</span>
-          <span>4,9+ no Airbnb · Superhost Edelaine</span>
-        </div>
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/por-do-sol-2-3.jpg" alt="Pôr do sol sobre as montanhas visto do chalé" fetchpriority="high">
+  <div class="wrap hero-conteudo">
+    <h1>Onde o dia termina em dourado</h1>
+    <p class="lead">Chalés na Chapada, a poucos minutos de Lavras Novas, em Ouro Preto. Natureza ao redor, silêncio de verdade e privacidade para você descansar.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Vi%20o%20site%20e%20gostaria%20de%20consultar%20datas%20nos%20Chal%C3%A9s%20P%C3%B4r%20do%20Sol." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Consultar datas no WhatsApp</a>
+      <a class="btn btn-linha" href="#acomodacoes">Ver os chalés</a>
+    </div>
+    <div class="hero-nota"><span class="estrelas" aria-hidden="true">★★★★★</span><span>Nota 4,9 no Airbnb, com a anfitriã Superhost Edelaine</span></div>
+  </div>
+  <div class="horizonte" aria-hidden="true"></div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="texto">
+      <h2 class="titulo">A Chapada é o lado tranquilo de Lavras Novas</h2>
+      <p>Muita gente passa por Lavras Novas sem saber que, logo ali, existe a Chapada: um cantinho de Ouro Preto com mato, trilhas, cachoeiras e quase nenhum movimento.</p>
+      <p>É lá que ficam os nossos chalés. Quem vem procura exatamente isso: acordar com a montanha na janela, passar o dia na natureza e terminar a tarde vendo o sol se pôr, sem ninguém por perto.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 26 12 10l6 9 4-5 7 12Z"/><circle cx="23" cy="7" r="2.5"/></svg>
+        <div><h3>Natureza na porta</h3><p>Montanha, gramado e céu aberto. As cachoeiras e trilhas da região ficam pertinho.</p></div>
       </div>
-      <a class="scroll-hint" href="#acomodacoes" aria-label="Rolar para as acomodações">
-        <span aria-hidden="true"></span>
-      </a>
-    </section>
-
-    <section class="oferta-whats" aria-label="Condições especiais pelo WhatsApp">
-      <div class="container oferta-inner">
-        <div>
-          <p class="oferta-kicker">Direto pelo WhatsApp</p>
-          <h2>Reserve direto.<br /><em>Veja as condições aqui.</em></h2>
-          <p>Fale com a Edelaine. Reserva fechada, condições na mão.</p>
-        </div>
-        <a class="btn btn-primary btn-lg" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20saber%20as%20condi%C3%A7%C3%B5es%20especiais%20de%20reserva." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.5 2 2.1 6.4 2.1 11.94c0 1.75.46 3.46 1.32 4.96L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.54 0 10.04-4.5 10.04-10.04C21.09 6.5 16.59 2 12.04 2Zm0 18.16a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.81.83-3.03-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.85 5.8 2.4a8.14 8.14 0 0 1 2.4 5.8c0 4.53-3.68 8.21-8.2 8.21Zm4.5-6.14c-.24-.12-1.46-.72-1.69-.8-.23-.08-.4-.12-.57.12-.17.24-.65.8-.8.97-.15.17-.3.19-.54.06-.24-.12-1.01-.37-1.93-1.19a7.3 7.3 0 0 1-1.34-1.66c-.14-.24-.01-.37.11-.49.11-.11.24-.3.36-.45.12-.15.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48c-.16 0-.43.06-.65.3-.23.24-.87.85-.87 2.08s.89 2.41 1.02 2.58c.13.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
-          Saber as condições agora
-        </a>
+      <div class="pilar">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14V10a5 5 0 0 1 10 0v4"/></svg>
+        <div><h3>Privacidade de verdade</h3><p>Cada chalé tem sua garagem e seu espaço. Você fecha a porta e o mundo fica lá fora.</p></div>
       </div>
-    </section>
-
-    <section class="acomodacoes" id="acomodacoes">
-      <div class="container">
-        <p class="section-kicker">Acomodações</p>
-        <h2>Escolha onde<br /><em>vai dormir hoje.</em></h2>
-        <p class="section-intro">Quatro chalés na Chapada e a Casa Por do Sol em Ouro Preto. Todos com nota alta no Airbnb e a mesma promessa: você vai querer voltar.</p>
-
-        <article class="stay">
-          <div class="stay-image">
-            <img src="assets/hidroA-1.jpg" alt="Banheira de hidromassagem com espuma no chalé" loading="lazy" />
-          </div>
-          <div class="stay-body">
-            <p class="stay-tag">2 chalés idênticos · casal</p>
-            <h3>Chalé com Hidromassagem</h3>
-            <p class="stay-desc">Feito para dois. Banheira com vista para a montanha, cama de casal e cozinha pronta. A três minutos a pé do centrinho, mas com a sensação de estar bem longe de tudo.</p>
-            <ul class="amenities">
-              <li>Até 2 hóspedes</li>
-              <li>1 cama de casal</li>
-              <li>Hidromassagem privativa</li>
-              <li>Wi-Fi, ar-condicionado e som</li>
-              <li>Garagem privativa</li>
-            </ul>
-            <div class="stay-actions">
-              <a class="btn btn-primary" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20reservar%20o%20Chal%C3%A9%20com%20Hidromassagem." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-              <div class="airbnb-links">
-                <a class="btn btn-airbnb" href="https://www.airbnb.com.br/rooms/1374626398667830884" target="_blank" rel="noopener">Ver no Airbnb</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="stay stay-reverse">
-          <div class="stay-image">
-            <img src="assets/familiaA-1.jpg" alt="Área externa do chalé família com gramado e vista para as montanhas" loading="lazy" />
-          </div>
-          <div class="stay-body">
-            <p class="stay-tag">2 chalés idênticos · família</p>
-            <h3>Chalé Família</h3>
-            <p class="stay-desc">Cabe até quatro: cama de casal e box de solteiro com colchão auxiliar deslizante. O gramado é grande, a cozinha funciona de verdade, e as crianças correm soltas enquanto você toma café.</p>
-            <ul class="amenities">
-              <li>Até 4 hóspedes</li>
-              <li>Cama de casal + box deslizante com colchão auxiliar</li>
-              <li>Amplo gramado</li>
-              <li>Wi-Fi, ar-condicionado e TV</li>
-              <li>Garagem privativa</li>
-            </ul>
-            <div class="stay-actions">
-              <a class="btn btn-primary" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20reservar%20o%20Chal%C3%A9%20Fam%C3%ADlia." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-              <div class="airbnb-links">
-                <a class="btn btn-airbnb" href="https://www.airbnb.com.br/rooms/1373779781555019835" target="_blank" rel="noopener">Ver no Airbnb</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="stay">
-          <div class="stay-image">
-            <img src="assets/casa-3.jpg" alt="Casa ampla com área externa para famílias e grupos" loading="lazy" />
-          </div>
-          <div class="stay-body">
-            <p class="stay-tag">Avenida das Andorinhas · grupos grandes</p>
-            <h3>Casa Por do Sol</h3>
-            <p class="stay-desc">De frente para o Parque das Andorinhas. Casa térrea que acomoda até 13 pessoas sem empilhar ninguém: quatro quartos, três banheiros, churrasqueira e quintal para as crianças brincarem.</p>
-            <ul class="amenities">
-              <li>Até 13 hóspedes</li>
-              <li>4 quartos · 11 camas · 3 banheiros</li>
-              <li>Churrasqueira e área gourmet</li>
-              <li>Estacionamento no local</li>
-              <li>De frente para o Parque das Andorinhas</li>
-            </ul>
-            <div class="stay-actions">
-              <a class="btn btn-primary" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20a%20Casa%20Por%20do%20Sol." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-              <div class="airbnb-links">
-                <a class="btn btn-airbnb" href="https://www.airbnb.com.br/rooms/1417279608286363156" target="_blank" rel="noopener">Ver no Airbnb</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="experiencia" id="experiencia">
-      <div class="container experiencia-grid">
-        <div>
-          <p class="section-kicker section-kicker-light">A experiência</p>
-          <h2>Você vem cansado.<br /><em>Vai embora com vontade de voltar.</em></h2>
-          <p class="experiencia-text">O dia começa com café em frente à montanha. Você caminha até o centrinho, entra numa cachoeira, volta antes do escuro. À noite, água quente na hidromassagem e silêncio. É esse o programa, e ele funciona.</p>
-          <a class="btn btn-light" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20regi%C3%A3o%20e%20os%20chal%C3%A9s." target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong>4,9</strong><span>nota média no Airbnb</span></div>
-          <div class="stat"><strong>3 min</strong><span>até o centrinho da Chapada</span></div>
-          <div class="stat"><strong>2 km</strong><span>até cachoeiras e trilhas</span></div>
-          <div class="stat"><strong>5</strong><span>acomações para descansar</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="galeria" id="galeria">
-      <div class="container">
-        <p class="section-kicker">Galeria</p>
-        <h2>Um olhar<br /><em>por aqui.</em></h2>
-        <div class="gallery-grid">
-          <img src="assets/hidroB-1.jpg" alt="Chalé com hidromassagem e vista para as montanhas" loading="lazy" />
-          <img src="assets/familiaA-2.jpg" alt="Interior do chalé família" loading="lazy" />
-          <img src="assets/hidroA-3.jpg" alt="Detalhe do chalé com hidromassagem" loading="lazy" />
-          <img src="assets/casa-2.jpg" alt="Área da Casa Por do Sol" loading="lazy" />
-          <img src="assets/familiaA-3.jpg" alt="Vista externa do chalé família" loading="lazy" />
-          <img src="assets/hidroB-2.jpg" alt="Outro ângulo do chalé com hidromassagem" loading="lazy" />
-        </div>
-      </div>
-    </section>
-
-    <section class="localizacao">
-      <div class="container localizacao-grid">
-        <div>
-          <p class="section-kicker">Localização</p>
-          <h2>Dois cenários.<br /><em>O mesmo descanso.</em></h2>
-          <p class="localizacao-text">Os chalés ficam no subdistrito da Chapada, entre trilhas e cachoeiras. A Casa Por do Sol fica na Avenida das Andorinhas, de frente para o parque, no meio da cidade. Os dois em Ouro Preto.</p>
-          <div class="localizacao-actions">
-            <a class="btn btn-primary" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Preciso%20da%20localiza%C3%A7%C3%A3o%20e%20instru%C3%A7%C3%B5es%20de%20chegada." target="_blank" rel="noopener">Pedir localização exata</a>
-            <a class="btn btn-ghost" href="https://www.airbnb.com.br/rooms/1374626398667830884" target="_blank" rel="noopener">Reservar no Airbnb</a>
-          </div>
-        </div>
-        <div class="location-card">
-          <span class="location-pin" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
-          </span>
-          <p><strong>Chalés Por do Sol</strong><br />Subdistrito da Chapada · Ouro Preto · MG<br />Casa: Av. das Andorinhas, em frente ao Parque das Andorinhas</p>
-          <p class="location-note">A localização exata é enviada após a confirmação da reserva.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Chalés Por do Sol</p>
-        <p>Ouro Preto, Minas Gerais</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://wa.me/5531998100623" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.airbnb.com.br/rooms/1374626398667830884" target="_blank" rel="noopener">Airbnb</a>
-        <a href="#inicio">Voltar ao topo</a>
+      <div class="pilar">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 24v-9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v9M4 20h24M4 24v3M28 24v3"/><path d="M9 12V8h14v4"/></svg>
+        <div><h3>Conforto de hotel</h3><p>Ar-condicionado, Wi-Fi, cozinha equipada e roupa de cama e banho inclusas.</p></div>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <a class="floating-whats" href="https://wa.me/5531998100623?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20os%20Chal%C3%A9s%20Por%20do%20Sol." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.5 2 2.1 6.4 2.1 11.94c0 1.75.46 3.46 1.32 4.96L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.54 0 10.04-4.5 10.04-10.04C21.09 6.5 16.59 2 12.04 2Zm0 18.16a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.81.83-3.03-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.85 5.8 2.4a8.14 8.14 0 0 1 2.4 5.8c0 4.53-3.68 8.21-8.2 8.21Zm4.5-6.14c-.24-.12-1.46-.72-1.69-.8-.23-.08-.4-.12-.57.12-.17.24-.65.8-.8.97-.15.17-.3.19-.54.06-.24-.12-1.01-.37-1.93-1.19a7.3 7.3 0 0 1-1.34-1.66c-.14-.24-.01-.37.11-.49.11-.11.24-.3.36-.45.12-.15.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48c-.16 0-.43.06-.65.3-.23.24-.87.85-.87 2.08s.89 2.41 1.02 2.58c.13.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
-  </a>
+<section class="acomodacoes" id="acomodacoes">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2 class="titulo">Escolha o seu cantinho</h2>
+      <p class="sub">Dois chalés pensados para casais, dois para famílias e uma casa ampla para grupos.</p>
+    </div>
 
-  <script src="script.js"></script>
+    <article class="acomo">
+      <div class="fotos">
+        <img class="principal" src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroA-1.jpg" alt="Banheira de hidromassagem do chalé de casal" loading="lazy">
+        <img class="detalhe" src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroB-1.jpg" alt="Chalé com hidromassagem e vista para as montanhas" loading="lazy">
+      </div>
+      <div>
+        <span class="qtd">Para casais · 2 chalés iguais</span>
+        <h3>Chalé com Hidromassagem</h3>
+        <p class="desc">Feito para dois. A banheira de hidromassagem é só de vocês, com a montanha como vista. Ideal para aniversário de namoro, lua de mel ou só para desligar.</p>
+        <ul class="ficha">
+          <li><svg><use href="#i-check"/></svg>Até 2 hóspedes</li>
+          <li><svg><use href="#i-check"/></svg>Cama de casal</li>
+          <li><svg><use href="#i-check"/></svg>Hidromassagem privativa</li>
+          <li><svg><use href="#i-check"/></svg>Ar-condicionado e Wi-Fi</li>
+          <li><svg><use href="#i-check"/></svg>Cozinha equipada</li>
+          <li><svg><use href="#i-check"/></svg>Garagem privativa</li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Quero%20consultar%20datas%20para%20o%20Chal%C3%A9%20com%20Hidromassagem." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Consultar datas</a>
+          <a class="btn btn-airbnb" href="https://www.airbnb.com.br/rooms/1374626398667830884" target="_blank" rel="noopener">Ver no Airbnb</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="acomo">
+      <div class="fotos">
+        <img class="principal" src="https://christiandlm1.github.io/chales-por-do-sol/assets/familiaA-1.jpg" alt="Chalé família com gramado e vista para as montanhas" loading="lazy">
+        <img class="detalhe" src="https://christiandlm1.github.io/chales-por-do-sol/assets/familiaA-2.jpg" alt="Interior do chalé família" loading="lazy">
+      </div>
+      <div>
+        <span class="qtd">Para famílias · 2 chalés iguais</span>
+        <h3>Chalé Família</h3>
+        <p class="desc">Espaço para os pais e para as crianças. O gramado é grande, a cozinha dá conta das refeições e todo mundo dorme bem acomodado.</p>
+        <ul class="ficha">
+          <li><svg><use href="#i-check"/></svg>Até 4 hóspedes</li>
+          <li><svg><use href="#i-check"/></svg>Cama de casal + bicama de solteiro</li>
+          <li><svg><use href="#i-check"/></svg>Gramado amplo</li>
+          <li><svg><use href="#i-check"/></svg>Ar-condicionado, Wi-Fi e TV</li>
+          <li><svg><use href="#i-check"/></svg>Cozinha equipada</li>
+          <li><svg><use href="#i-check"/></svg>Garagem privativa</li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Quero%20consultar%20datas%20para%20o%20Chal%C3%A9%20Fam%C3%ADlia." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Consultar datas</a>
+          <a class="btn btn-airbnb" href="https://www.airbnb.com.br/rooms/1373779781555019835" target="_blank" rel="noopener">Ver no Airbnb</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="acomo">
+      <div class="fotos">
+        <img class="principal" src="https://christiandlm1.github.io/chales-por-do-sol/assets/casa-3.jpg" alt="Casa Pôr do Sol, ampla, com área externa" loading="lazy">
+        <img class="detalhe" src="https://christiandlm1.github.io/chales-por-do-sol/assets/casa-2.jpg" alt="Área da Casa Pôr do Sol" loading="lazy">
+      </div>
+      <div>
+        <span class="qtd">Para grupos · até 13 pessoas</span>
+        <h3>Casa Pôr do Sol</h3>
+        <p class="desc">Para reunir a família ou a turma de amigos em Ouro Preto. Casa térrea, de frente para o Parque das Andorinhas, com churrasqueira e quintal para todo mundo.</p>
+        <ul class="ficha">
+          <li><svg><use href="#i-check"/></svg>Até 13 hóspedes</li>
+          <li><svg><use href="#i-check"/></svg>4 quartos e 3 banheiros</li>
+          <li><svg><use href="#i-check"/></svg>Churrasqueira e área gourmet</li>
+          <li><svg><use href="#i-check"/></svg>Quintal</li>
+          <li><svg><use href="#i-check"/></svg>Estacionamento no local</li>
+          <li><svg><use href="#i-check"/></svg>Em frente ao Parque das Andorinhas</li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Quero%20consultar%20datas%20para%20a%20Casa%20P%C3%B4r%20do%20Sol." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Consultar datas</a>
+          <a class="btn btn-airbnb" href="https://www.airbnb.com.br/rooms/1417279608286363156" target="_blank" rel="noopener">Ver no Airbnb</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="comodidades" id="comodidades">
+  <div class="wrap">
+    <div>
+      <h2 class="titulo">Chegue só com a mala</h2>
+      <p class="sub">Os chalés já estão prontos para a sua estadia. Você não precisa trazer roupa de cama nem toalha.</p>
+      <p class="aviso">Os chalés não servem café da manhã. Em compensação, a cozinha é completa e o café, o açúcar e o sal já estão lá esperando por você.</p>
+    </div>
+    <div class="grade-com">
+      <div class="com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="24" height="10" rx="2"/><path d="M9 22c0 2-2 2-2 4M16 22c0 2-2 2-2 4M23 22c0 2-2 2-2 4M8 14h16"/></svg><h4>Ar-condicionado</h4><p>Conforto em qualquer estação.</p></div>
+      <div class="com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 13a17 17 0 0 1 24 0M8 17.5a11 11 0 0 1 16 0M12 22a5 5 0 0 1 8 0"/><circle cx="16" cy="26" r="1.3" fill="currentColor"/></svg><h4>Wi-Fi</h4><p>Para quem precisa ficar conectado.</p></div>
+      <div class="com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="2"/><circle cx="11" cy="11" r="2"/><circle cx="21" cy="11" r="2"/><path d="M5 17h22"/></svg><h4>Cozinha equipada</h4><p>Air fryer, fogão de indução e frigobar.</p></div>
+      <div class="com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 12h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7Z"/><path d="M22 14h2a3 3 0 0 1 0 6h-2M11 4c-1 2 1 3 0 5M15 4c-1 2 1 3 0 5"/></svg><h4>Café cortesia</h4><p>Café, açúcar e sal já na despensa.</p></div>
+      <div class="com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 22V12h24v10M4 18h24M8 12V9h7v3M17 12V9h7v3M4 22v3M28 22v3"/></svg><h4>Cama e banho</h4><p>Roupa de cama e toalhas inclusas.</p></div>
+      <div class="com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 14 16 5l12 9v13H4Z"/><rect x="10" y="18" width="12" height="9"/><path d="M10 22h12"/></svg><h4>Garagem privativa</h4><p>Seu carro guardado ao lado do chalé.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="direto" id="reservar">
+  <div class="wrap">
+    <div>
+      <h2 class="titulo">Reservando direto, você sai ganhando</h2>
+      <p>Pelo WhatsApp as condições são melhores do que no Airbnb. Você fala direto com a Edelaine, que cuida dos chalés, tira suas dúvidas e confere as datas na hora.</p>
+      <a class="btn btn-ouro" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Vi%20no%20site%20que%20reservando%20direto%20as%20condi%C3%A7%C3%B5es%20s%C3%A3o%20melhores.%20Pode%20me%20passar%3F" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Ver minhas condições no WhatsApp</a>
+    </div>
+    <ul class="vantagens">
+      <li><svg><use href="#i-check"/></svg><div><strong>Condições melhores</strong><span>Vantagens que você não encontra nas plataformas.</span></div></li>
+      <li><svg><use href="#i-check"/></svg><div><strong>Atendimento de quem conhece</strong><span>Dicas da região, horários e como chegar.</span></div></li>
+      <li><svg><use href="#i-check"/></svg><div><strong>Sem intermediários</strong><span>Combinado direto, do primeiro contato ao check-out.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="experiencia" id="experiencia">
+  <div class="wrap">
+    <h2 class="titulo">Um dia na Chapada</h2>
+    <p class="sub">Não tem roteiro fixo. Mas, se precisar de inspiração, é mais ou menos assim:</p>
+    <div class="dia">
+      <div class="momento" style="--c:var(--rosado)">
+        <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/familiaA-3.jpg" alt="Vista externa do chalé pela manhã" loading="lazy">
+        <div class="hora">Manhã</div>
+        <p>Um café passado na sua cozinha, com a montanha na janela. Sem pressa e sem despertador.</p>
+      </div>
+      <div class="momento" style="--c:var(--pedra)">
+        <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroB-2.jpg" alt="Chalé cercado pela natureza" loading="lazy">
+        <div class="hora">Tarde</div>
+        <p>Trilha, cachoeira ou um passeio até Lavras Novas. Ou simplesmente o gramado e um livro.</p>
+      </div>
+      <div class="momento" style="--c:var(--ouro)">
+        <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/por-do-sol-2-3.jpg" alt="Pôr do sol na Chapada" loading="lazy">
+        <div class="hora">Fim de tarde</div>
+        <p>O céu fica dourado e depois rosado. Nos chalés de casal, a noite termina na hidromassagem quente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <h2 class="titulo">Veja por dentro</h2>
+    <div class="grade-gal" id="grade">
+      <button class="g1" aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroB-1.jpg" alt="Chalé com hidromassagem e vista para as montanhas" loading="lazy"></button>
+      <button aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroA-3.jpg" alt="Detalhe do chalé com hidromassagem" loading="lazy"></button>
+      <button aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/familiaA-2.jpg" alt="Interior do chalé família" loading="lazy"></button>
+      <button class="g4" aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/familiaA-3.jpg" alt="Vista externa do chalé família" loading="lazy"></button>
+      <button aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/casa-2.jpg" alt="Área da Casa Pôr do Sol" loading="lazy"></button>
+      <button aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroB-2.jpg" alt="Outro ângulo do chalé com hidromassagem" loading="lazy"></button>
+      <button aria-label="Ampliar foto"><img src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroA-1.jpg" alt="Banheira de hidromassagem" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="local" id="localizacao">
+  <div class="wrap">
+    <div>
+      <h2 class="titulo">Como chegar</h2>
+      <p class="sub">Os chalés ficam na Chapada, subdistrito de Ouro Preto vizinho de Lavras Novas. A Casa Pôr do Sol fica na cidade, de frente para o Parque das Andorinhas.</p>
+      <div class="mapa-card" style="margin-top:34px">
+        <svg class="rota" viewBox="0 0 400 120" fill="none" aria-hidden="true">
+          <path d="M20 90 C 110 20, 200 120, 290 50 S 370 40, 380 30" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="5 7"/>
+          <circle cx="20" cy="90" r="7" fill="#F1C9AE"/>
+          <circle cx="290" cy="50" r="5" fill="rgba(255,255,255,.6)"/>
+          <circle cx="380" cy="30" r="9" fill="#E2A643"/>
+          <text x="20" y="114" fill="rgba(255,255,255,.7)" font-size="13" font-family="Figtree" text-anchor="middle">Ouro Preto</text>
+          <text x="290" y="78" fill="rgba(255,255,255,.7)" font-size="13" font-family="Figtree" text-anchor="middle">Lavras Novas</text>
+          <text x="372" y="62" fill="#E2A643" font-size="13" font-family="Figtree" text-anchor="end">Chapada</text>
+        </svg>
+        <div class="ponto"><i></i><div><strong>Chalés Pôr do Sol</strong><span>Subdistrito da Chapada, pertinho de Lavras Novas, Ouro Preto (MG)</span></div></div>
+        <div class="ponto b"><i></i><div><strong>Casa Pôr do Sol</strong><span>Av. das Andorinhas, em frente ao Parque das Andorinhas, Ouro Preto (MG)</span></div></div>
+        <small>O endereço exato e as instruções de chegada são enviados depois da confirmação da reserva.</small>
+      </div>
+    </div>
+    <div class="duvidas">
+      <h2 class="titulo">Dúvidas comuns</h2>
+      <details>
+        <summary>Os chalés servem café da manhã?</summary>
+        <p>Não. Mas todos têm cozinha equipada, com air fryer, fogão de indução e frigobar, e já deixamos café, açúcar e sal para você.</p>
+      </details>
+      <details>
+        <summary>Qual é a diferença entre reservar pelo WhatsApp e pelo Airbnb?</summary>
+        <p>Pelo WhatsApp as condições são melhores, e você fala direto com a Edelaine. Pelo Airbnb, você reserva pela plataforma normalmente.</p>
+      </details>
+      <details>
+        <summary>Todos os chalés têm hidromassagem?</summary>
+        <p>Não. A hidromassagem fica nos dois chalés de casal. Os chalés família têm gramado amplo e espaço para até 4 pessoas.</p>
+      </details>
+      <details>
+        <summary>Preciso levar roupa de cama e toalha?</summary>
+        <p>Não precisa. Roupa de cama e banho já estão inclusas.</p>
+      </details>
+      <details>
+        <summary>Tem lugar para estacionar?</summary>
+        <p>Sim. Cada chalé tem garagem privativa, e a Casa tem estacionamento no local.</p>
+      </details>
+      <details>
+        <summary>Onde fica a Chapada?</summary>
+        <p>É um subdistrito de Ouro Preto vizinho de Lavras Novas. Muita gente não conhece, e é justamente por isso que é tão tranquilo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="titulo">O próximo pôr do sol pode ser o seu</h2>
+    <p>Mande uma mensagem com as datas que você quer. A Edelaine responde e te ajuda a escolher o chalé.</p>
+    <div class="acoes">
+      <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Vi%20o%20site%20e%20gostaria%20de%20consultar%20datas%20nos%20Chal%C3%A9s%20P%C3%B4r%20do%20Sol." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Falar com a Edelaine</a>
+      <a class="btn btn-noite" href="https://instagram.com/chalespordosolchapada" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="marca" href="#inicio"><svg><use href="#i-sol"/></svg>Chalés Pôr do Sol</a>
+      <p style="margin-top:10px">Chapada, pertinho de Lavras Novas, Ouro Preto (MG)</p>
+    </div>
+    <nav aria-label="Contato e redes">
+      <a href="https://wa.me/5531998100623" target="_blank" rel="noopener">WhatsApp (31) 99810-0623</a>
+      <a href="https://instagram.com/chalespordosolchapada" target="_blank" rel="noopener">Instagram @chalespordosolchapada</a>
+      <a href="https://www.airbnb.com.br/rooms/1374626398667830884" target="_blank" rel="noopener">Chalé com Hidromassagem no Airbnb</a>
+      <a href="https://www.airbnb.com.br/rooms/1373779781555019835" target="_blank" rel="noopener">Chalé Família no Airbnb</a>
+      <a href="https://www.airbnb.com.br/rooms/1417279608286363156" target="_blank" rel="noopener">Casa no Airbnb</a>
+    </nav>
+    <div class="base">© <span id="ano">2026</span> Chalés Pôr do Sol</div>
+  </div>
+</footer>
+
+<a class="zap-flutuante" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Vi%20o%20site%20e%20gostaria%20de%20consultar%20datas%20nos%20Chal%C3%A9s%20P%C3%B4r%20do%20Sol." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lb-fechar" id="lbFechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-ant" id="lbAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg></button>
+  <img id="lbImg" alt="">
+  <button class="lb-prox" id="lbProx" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var topo=document.getElementById('topo');
+  function onScroll(){topo.classList.toggle('solido', window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var menu=document.getElementById('menu'), tog=document.getElementById('menuToggle');
+  tog.addEventListener('click',function(){
+    var aberto=menu.classList.toggle('aberto');
+    tog.setAttribute('aria-expanded',aberto);
+    if(aberto) topo.classList.add('solido'); else onScroll();
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');tog.setAttribute('aria-expanded','false');onScroll();})});
+
+  var fotos=[].slice.call(document.querySelectorAll('#grade img'));
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), atual=0;
+  function abrir(i){atual=(i+fotos.length)%fotos.length;lbImg.src=fotos[atual].src;lbImg.alt=fotos[atual].alt;lb.classList.add('aberto');document.getElementById('lbFechar').focus();}
+  function fechar(){lb.classList.remove('aberto');}
+  fotos.forEach(function(img,i){img.parentNode.addEventListener('click',function(){abrir(i)})});
+  document.getElementById('lbFechar').onclick=fechar;
+  document.getElementById('lbAnt').onclick=function(){abrir(atual-1)};
+  document.getElementById('lbProx').onclick=function(){abrir(atual+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)fechar()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('aberto'))return;
+    if(e.key==='Escape')fechar(); if(e.key==='ArrowLeft')abrir(atual-1); if(e.key==='ArrowRight')abrir(atual+1);
+  });
+  document.getElementById('ano').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
