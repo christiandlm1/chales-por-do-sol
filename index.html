@@ -130,14 +130,6 @@ section{padding:110px 0}
 .vantagens span{font-size:15px;color:rgba(255,255,255,.72)}
 .direto .btn{margin-top:34px}
 
-/* Experiência */
-.dia{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
-.momento{position:relative}
-.momento img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
-.momento .hora{font-family:var(--serif);font-size:30px;margin:20px 0 6px;display:flex;align-items:center;gap:12px}
-.momento .hora::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
-.momento p{color:var(--tinta-suave);font-size:16px}
-
 /* Galeria */
 .galeria{background:#fff}
 .grade-gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:50px}
@@ -206,8 +198,6 @@ footer .base{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:22
   .fotos .detalhe{right:-6px;width:38%}
   .acomo:nth-child(even) .fotos .detalhe{left:auto;right:-6px}
   .grade-com{grid-template-columns:repeat(2,1fr)}
-  .dia{grid-template-columns:1fr;gap:46px}
-  .momento img{aspect-ratio:4/3}
   .grade-gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
   section{padding:84px 0}
 }
@@ -240,7 +230,6 @@ footer .base{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:22
     <nav class="menu" id="menu">
       <a href="#acomodacoes">Acomodações</a>
       <a href="#comodidades">Comodidades</a>
-      <a href="#experiencia">A estadia</a>
       <a href="#galeria">Fotos</a>
       <a href="#localizacao">Como chegar</a>
       <a class="btn btn-zap" href="https://wa.me/5531998100623?text=Ol%C3%A1%2C%20Edelaine!%20Vi%20o%20site%20e%20gostaria%20de%20consultar%20datas%20nos%20Chal%C3%A9s%20P%C3%B4r%20do%20Sol." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Reservar</a>
@@ -402,29 +391,6 @@ footer .base{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:22
   </div>
 </section>
 
-<section class="experiencia" id="experiencia">
-  <div class="wrap">
-    <h2 class="titulo">Um dia na Chapada</h2>
-    <p class="sub">Não tem roteiro fixo. Mas, se precisar de inspiração, é mais ou menos assim:</p>
-    <div class="dia">
-      <div class="momento" style="--c:var(--rosado)">
-        <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/familiaA-3.jpg" alt="Vista externa do chalé pela manhã" loading="lazy">
-        <div class="hora">Manhã</div>
-        <p>Um café passado na sua cozinha, com a montanha na janela. Sem pressa e sem despertador.</p>
-      </div>
-      <div class="momento" style="--c:var(--pedra)">
-        <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/hidroB-2.jpg" alt="Chalé cercado pela natureza" loading="lazy">
-        <div class="hora">Tarde</div>
-        <p>Trilha, cachoeira ou um passeio até Lavras Novas. Ou simplesmente o gramado e um livro.</p>
-      </div>
-      <div class="momento" style="--c:var(--ouro)">
-        <img src="https://christiandlm1.github.io/chales-por-do-sol/assets/por-do-sol-2-3.jpg" alt="Pôr do sol na Chapada" loading="lazy">
-        <div class="hora">Fim de tarde</div>
-        <p>O céu fica dourado e depois rosado. Nos chalés de casal, a noite termina na hidromassagem quente.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="galeria" id="galeria">
   <div class="wrap">
