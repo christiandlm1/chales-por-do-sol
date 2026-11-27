@@ -170,12 +170,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 section { scroll-margin-top: 70px; }
 
 .oferta-whats { background: var(--sun); color: #2E1A09; padding: 46px 0; }
-.oferta-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.oferta-inner { display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 26px; }
 .oferta-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 10px; }
 .oferta-whats h2 { color: #2E1A09; font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin: 0 0 12px; }
 .oferta-whats h2 em { color: #5A340D; }
 .oferta-whats p { max-width: 640px; margin: 0; font-size: 1.02rem; color: rgba(46, 26, 9, .82); }
-.btn-lg { min-height: 58px; padding: 16px 30px; font-size: 1.02rem; }
+.btn-lg { min-height: 50px; padding: 13px 24px; font-size: .95rem; }
 .oferta-whats .btn-primary { background: #2E1A09; color: #FFE6C2; box-shadow: none; border-color: transparent; }
 .oferta-whats .btn-primary:hover { background: #1E1005; }
 
@@ -311,7 +311,7 @@ h2 em { font-style: italic; color: var(--moss); }
   .hero-actions .btn { width: 100%; }
   .amenities { grid-template-columns: 1fr; }
   .stay-actions .btn, .airbnb-links .btn { width: 100%; }
-  .oferta-inner { flex-direction: column; align-items: flex-start; }
+  .oferta-inner { align-items: center; }
   .gallery-grid { grid-template-columns: 1fr; }
   .gallery-grid img:nth-child(n) { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
   .stay { padding-top: 76px; }
