@@ -107,6 +107,9 @@ section{padding:110px 0}
 .acomo .acoes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .acomo .btn-airbnb{color:var(--tinta);border:1.5px solid var(--linha)}
 .acomo .btn-airbnb:hover{border-color:var(--tinta)}
+.hero-acoes .btn,
+.acomo .acoes .btn,
+.final .acoes .btn{flex:1 1 0;min-width:0;max-width:280px;justify-content:center}
 
 /* Comodidades */
 .comodidades .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}
@@ -206,7 +209,7 @@ footer .base{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:22
   .wrap{padding:0 18px}
   .ficha{grid-template-columns:1fr}
   .grade-com{grid-template-columns:1fr}
-  .hero-acoes .btn{width:100%;justify-content:center}
+  .hero-acoes .btn,.acomo .acoes .btn,.final .acoes .btn{width:100%;max-width:none;flex-basis:100%;justify-content:center}
   .mapa-card{padding:28px}
 }
 @media (prefers-reduced-motion:reduce){
